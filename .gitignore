@@ -1,0 +1,9 @@
+# Node.js dependencies
+/node_modules
+
+# Server data files
+/server/data/
+
+# OS files
+.DS_Store
+npm-debug.log

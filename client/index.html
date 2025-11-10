@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1, user-scalable=no" />
+  <title>Collaborative Canvas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Toolbar -->
+  <div id="toolbar">
+    <label>Color:
+      <input type="color" id="colorPicker" value="#000000" />
+    </label>
+
+    <label>Brush Size:
+      <input type="range" id="brushSize" min="1" max="30" value="4" />
+    </label>
+
+
+    <button id="eraser" class="btn">Eraser</button>
+    <button id="clear" class="btn">Clear</button>
+    <button id="tool-brush" class="btn active">✏️ Brush</button>
+<button id="tool-rect" class="btn">▭ Rect</button>
+<button id="tool-circle" class="btn">⭕ Circle</button>
+<button id="tool-text" class="btn">🅣 Text</button>
+
+
+    <button id="undoBtn" class="btn btn-undo" disabled>↶ Undo</button>
+    <button id="redoBtn" class="btn btn-redo" disabled>↷ Redo</button>
+
+    <div id="historyInfo" style="margin-left:0.75rem; font-size:13px; color:#333; display:flex; align-items:center; gap:8px;">
+      <span id="historyCounter">History: 0</span>
+      <span id="redoCounter">(Redo: 0)</span>
+    </div>
+
+    <!-- Online users -->
+    <div id="presence" style="margin-left:1rem; display:flex; align-items:center; gap:8px;">
+      <div id="meBadge" style="display:flex; align-items:center; gap:6px;"></div>
+      <div id="userList" style="display:flex; gap:6px;"></div>
+    </div>
+  </div>
+
+  <!-- Canvas -->
+  <canvas id="drawingCanvas"></canvas>
+
+  <!-- Cursor preview -->
+  <div id="cursorPreview">
+    <div id="cursorDot"></div>
+    <div id="cursorEmoji">✏️</div>
+  </div>
+
+  <div id="toastContainer" aria-live="polite"
+    style="position:fixed; right:16px; bottom:20px; z-index:9999;"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <div id="statsPanel">
+    <div>FPS: <span id="fpsValue">--</span></div>
+    <div>Latency: <span id="latencyValue">--</span> ms</div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
